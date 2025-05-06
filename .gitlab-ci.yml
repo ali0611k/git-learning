@@ -1,0 +1,54 @@
+.start_pipeline_rules: &start_pipeline_rules
+  - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
+workflow:
+  rules:
+    *start_pipeline_rules
+
+stages:
+  - build
+  - test
+
+variables:
+  MAVEN_CLI_OPTS: |
+    --batch-mode 
+    -s .m2/settings.xml
+    -Dmaven.repo.local=.m2/repository 
+    -Dmaven.repo.remote=$MAVEN_REPO_URL$MAVEN_REPO_ALL_PATH 
+    -Drepo.login=$MAVEN_REPO_USER 
+    -Drepo.pwd=$MAVEN_REPO_PASSWORD 
+    -DaltDeploymentRepository=artifactory::default::$MAVEN_REPO_URL$MAVEN_REPO_PATH
+  MAVEN_OPTS: "-Xmx2048m -XX:MaxMetaspaceSize=2048m"
+
+cache:
+  key: repository-m2
+  paths:
+    - .m2/repository/[a-q]*
+    - .m2/repository/[r-z]*
+
+maven-build:
+  stage: build
+  tags:
+    - build
+  script:
+    - mvn $MAVEN_CLI_OPTS clean install -DskipTests
+
+junit_mock:
+  stage: test
+  tags:
+    - build
+  script:
+    - mvn $MAVEN_CLI_OPTS test
+
+test_integration:
+  stage: test
+  tags:
+    - docker-test
+  services:
+    - name: docker:24.0.6-dind
+  variables:
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_DRIVER: overlay2
+  script:
+    - mvn $MAVEN_CLI_OPTS verify -DskipUnitTests

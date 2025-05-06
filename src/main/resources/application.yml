@@ -1,0 +1,30 @@
+spring:
+  servlet:
+    multipart:
+      file-size-threshold: 2048
+      max-file-size: 5MB
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+  liquibase:
+    change-log: db.changelog/changelog.xml
+  jpa:
+    hibernate:
+      ddl-auto: none
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  main:
+    banner-mode: "off"
+
+logging:
+  level:
+    root: info
+    by.javaguru.profiler: debug
+
+image:
+  storage-dir: ${IMAGES_STORAGE_FOLDER}
+
+curriculum-vitae:
+  number-of-user-curriculum-vitae: 5
