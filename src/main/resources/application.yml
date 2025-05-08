@@ -21,7 +21,7 @@ spring:
 logging:
   level:
     root: info
-    by.javaguru.profiler: debug
+    by.javaguru.profiler: info
 
 image:
   storage-dir: ${IMAGES_STORAGE_FOLDER}
