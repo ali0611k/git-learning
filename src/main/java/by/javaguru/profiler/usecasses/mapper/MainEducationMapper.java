@@ -3,10 +3,10 @@ package by.javaguru.profiler.usecasses.mapper;
 import by.javaguru.profiler.persistence.model.MainEducation;
 import by.javaguru.profiler.usecasses.dto.MainEducationRequestDto;
 import by.javaguru.profiler.usecasses.dto.MainEducationResponseDto;
-import org.mapstruct.Builder;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.MappingConstants;
+import by.javaguru.profiler.usecasses.dto.PeriodMEDto;
+import org.mapstruct.*;
+
+import java.time.Year;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING,
         builder = @Builder(disableBuilder = true))
@@ -15,5 +15,12 @@ public interface MainEducationMapper {
     @Mapping(target = "id", ignore = true)
     MainEducation fromDtoToEntity(MainEducationRequestDto requestDto);
 
+    @Mapping(target = "periodFrom", source = "periodFrom", qualifiedByName = "yearToPeriodDto")
+    @Mapping(target = "periodTo", source = "periodTo", qualifiedByName = "yearToPeriodDto")
     MainEducationResponseDto fromEntityToDto(MainEducation entity);
+
+    @Named("yearToPeriodDto")
+    default PeriodMEDto yearToPeriodDto(Year year) {
+        return new PeriodMEDto(year);
+    }
 }
