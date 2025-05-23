@@ -73,7 +73,7 @@ public class CurriculumVitae {
     @PrimaryKeyJoinColumn
     private Contacts contacts;
 
-    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     @PrimaryKeyJoinColumn
     private About about;
 
