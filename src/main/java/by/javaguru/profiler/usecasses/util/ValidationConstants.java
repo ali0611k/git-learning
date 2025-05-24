@@ -43,4 +43,9 @@ public final class ValidationConstants {
     public static final String REGEXP_VALIDATE_AWARD_DESCRIPTION = "^[a-zA-Z0-9,\\.\\-/:; ]*$";
     public static final String REGEXP_VALIDATE_RECOMMENDATION_FULL_NAME = "^[\\p{IsLatin}\\- ]*$";
     public static final String REGEXP_VALIDATE_RECOMMENDATION_COMPANY_POSITION = "^[\\p{IsLatin}0-9,.\\-/:;'\" ]*$";
+
+    public static final String REGEXP_VALIDATE_LINKEDIN_PROFILE = "^(https?://)?(www\\.)?linkedin\\.com/in/[A-Za-z0-9-_%]+/?$";
+    public static final String REGEXP_VALIDATE_TELEGRAM = "^@?[a-zA-Z0-9_]{5,32}$";
+
+
 }
