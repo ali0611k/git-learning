@@ -1,20 +1,8 @@
 package by.javaguru.profiler.usecasses.impl;
 
 import by.javaguru.profiler.api.exception.BadRequestException;
-import by.javaguru.profiler.persistence.model.Course;
-import by.javaguru.profiler.persistence.model.CurriculumVitae;
-import by.javaguru.profiler.persistence.model.CvLanguage;
-import by.javaguru.profiler.persistence.model.Experience;
-import by.javaguru.profiler.persistence.model.Image;
-import by.javaguru.profiler.persistence.model.MainEducation;
-import by.javaguru.profiler.persistence.model.Recommendation;
-import by.javaguru.profiler.persistence.model.Skill;
-import by.javaguru.profiler.persistence.model.User;
-import by.javaguru.profiler.persistence.repository.CountryRepository;
-import by.javaguru.profiler.persistence.repository.CurriculumVitaeRepository;
-import by.javaguru.profiler.persistence.repository.ImageRepository;
-import by.javaguru.profiler.persistence.repository.PositionRepository;
-import by.javaguru.profiler.persistence.repository.UserRepository;
+import by.javaguru.profiler.persistence.model.*;
+import by.javaguru.profiler.persistence.repository.*;
 import by.javaguru.profiler.usecasses.CurriculumVitaeService;
 import by.javaguru.profiler.usecasses.ImageService;
 import by.javaguru.profiler.usecasses.dto.CurriculumVitaeRequestDto;
@@ -46,6 +34,8 @@ public class CurriculumVitaeServiceImpl implements CurriculumVitaeService {
     private final ImageRepository imageRepository;
     private final ImageService imageService;
     private final AuthService authService;
+    private final ContactsRepository contactsRepository;
+
 
     @Override
     @Transactional
@@ -239,4 +229,12 @@ public class CurriculumVitaeServiceImpl implements CurriculumVitaeService {
         return curriculumVitaeRepository
                 .existsByUuidAndUsername(uuid, authService.getUsername());
     }
+
+    @Override
+    public Contacts getContactsByCvUuid(String cvUuid) {
+        return curriculumVitaeRepository.findAllContactsByCVUuid(cvUuid);
+    }
+
+
+
 }

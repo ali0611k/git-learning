@@ -1,15 +1,6 @@
 package by.javaguru.profiler.api.controllers;
 
-import by.javaguru.profiler.api.exception.AboutNotFoundException;
-import by.javaguru.profiler.api.exception.AdditionalInformationNotFoundException;
-import by.javaguru.profiler.api.exception.BadRequestException;
-import by.javaguru.profiler.api.exception.CurriculumVitaeNotFoundException;
-import by.javaguru.profiler.api.exception.EmptyFileException;
-import by.javaguru.profiler.api.exception.ErrorResponse;
-import by.javaguru.profiler.api.exception.ImageNotFoundException;
-import by.javaguru.profiler.api.exception.ImageStorageException;
-import by.javaguru.profiler.api.exception.UserProfileNotFoundException;
-import by.javaguru.profiler.api.exception.WrongMediaTypeException;
+import by.javaguru.profiler.api.exception.*;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -161,6 +152,15 @@ public class GlobalExceptionHandler {
         return new ErrorResponse(
                 HttpStatus.BAD_REQUEST.value(),
                 errors.toString(),
+                ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
+    }
+
+    @ExceptionHandler(ContactsNotFoundException.class)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public ErrorResponse handleContactsNotFoundException(ContactsNotFoundException exception) {
+        return new ErrorResponse(
+                HttpStatus.NO_CONTENT.value(),
+                exception.getMessage(),
                 ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
     }
 }
