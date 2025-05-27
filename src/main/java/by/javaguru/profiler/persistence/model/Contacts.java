@@ -1,11 +1,6 @@
 package by.javaguru.profiler.persistence.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -26,6 +21,11 @@ public class Contacts {
     @Id
     @Column(name = "cv_id")
     private Long id;
+
+    @OneToOne
+    @MapsId
+    @JoinColumn(name = "cv_id")
+    private CurriculumVitae curriculumVitae;
 
     @ManyToOne
     @JoinColumn(name = "phone_code_id")

@@ -1,12 +1,6 @@
 package by.javaguru.profiler.persistence.repository;
 
-import by.javaguru.profiler.persistence.model.Course;
-import by.javaguru.profiler.persistence.model.CurriculumVitae;
-import by.javaguru.profiler.persistence.model.CvLanguage;
-import by.javaguru.profiler.persistence.model.Experience;
-import by.javaguru.profiler.persistence.model.MainEducation;
-import by.javaguru.profiler.persistence.model.Recommendation;
-import by.javaguru.profiler.persistence.model.Skill;
+import by.javaguru.profiler.persistence.model.*;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -49,4 +43,7 @@ public interface CurriculumVitaeRepository extends JpaRepository<CurriculumVitae
 
     @Query("SELECT c FROM CurriculumVitae c WHERE c.uuid = :uuid")
     CurriculumVitae findCurriculumVitaeByUuid(@Param("uuid") String uuid);
+
+    @Query("SELECT c.contacts FROM CurriculumVitae c WHERE c.uuid = ?1")
+    Contacts findAllContactsByCVUuid(String cvUuid);
 }

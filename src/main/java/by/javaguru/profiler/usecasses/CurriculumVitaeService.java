@@ -1,13 +1,9 @@
 package by.javaguru.profiler.usecasses;
 
-import by.javaguru.profiler.persistence.model.Course;
-import by.javaguru.profiler.persistence.model.CvLanguage;
-import by.javaguru.profiler.persistence.model.Experience;
-import by.javaguru.profiler.persistence.model.MainEducation;
-import by.javaguru.profiler.persistence.model.Recommendation;
-import by.javaguru.profiler.persistence.model.Skill;
+import by.javaguru.profiler.persistence.model.*;
 import by.javaguru.profiler.usecasses.dto.CurriculumVitaeRequestDto;
 import by.javaguru.profiler.usecasses.dto.CurriculumVitaeResponseDto;
+import io.swagger.v3.oas.models.info.Contact;
 
 import java.util.List;
 
@@ -48,4 +44,7 @@ public interface CurriculumVitaeService {
     List<Recommendation> saveRecommendationsToCv(String cvUuid, List<Recommendation> recommendations);
 
     List<Recommendation> getRecommendationsByCvUuid(String cvUuid);
+
+    Contacts getContactsByCvUuid(String cvUuid);
+
 }
