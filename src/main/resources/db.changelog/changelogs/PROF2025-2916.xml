@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="PROF2916" author="natalikatih@gmail.com">
+        <comment>Change table main_educations: Add column id_degrees'</comment>
+        <sql>
+            ALTER TABLE main_educations ADD degree_id BIGINT NOT NULL;
+        </sql>
+        <comment>Add foreign key constraint: 'main_educations_degrees_degree_id' references 'degree_id'</comment>
+        <addForeignKeyConstraint
+                baseTableName="main_educations"
+                baseColumnNames="degree_id"
+                constraintName="fk_main_educations_degrees_degree_id"
+                referencedTableName="degrees"
+                referencedColumnNames="id"
+        />
+    </changeSet>
+</databaseChangeLog>
+
+
+

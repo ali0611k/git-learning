@@ -6,6 +6,7 @@ import org.mapstruct.*;
 
 import java.time.YearMonth;
 
+
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING,
         builder = @Builder(disableBuilder = true))
 public interface CourseMapper {
@@ -21,4 +22,12 @@ public interface CourseMapper {
     default PeriodCourseDto yearMonthToPeriodDto(YearMonth value) {
         return new PeriodCourseDto(value);
     }
+
+    @Named("objectToYearMonth")
+    default YearMonth objectYearDtoToYear(Object value) {
+        return (YearMonth)value;
+    }
 }
+
+
+

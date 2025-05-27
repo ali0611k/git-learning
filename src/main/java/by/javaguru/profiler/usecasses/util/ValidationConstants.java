@@ -35,6 +35,8 @@ public final class ValidationConstants {
     public static final String REGEXP_VALIDATE_SIXTH_PAGE_TEXT_FIELDS = "^[\\p{IsLatin}0-9,\\.\\-\\/:;' ]+$";
 
     public static final String REGEXP_VALIDATE_INSTITUTION = "^[\\p{IsLatin}0-9,\\.\\-\\/:;'\" ]+$";
+    public static final String REGEXP_VALIDATE_DEGREE = "^([a-zA-Zа-яА-ЯёЁ]+(?:\s+[a-zA-Zа-яА-ЯёЁ]+)*)$";
+
     public static final String REGEXP_VALIDATE_SITE = "(?:https?):\\/\\/(\\w+:?\\w*)?(\\S+)(:\\d+)?(\\/|\\/([\\w#!:.?+=&%!\\-\\/]))?";
     public static final String REGEXP_VALIDATE_SKYPE = "live:" + "[a-zA-Z][a-zA-Z0-9\\.,\\-_]{5,31}";
     public static final String REGEXP_VALIDATE_ADDITIONAL_INFORMATION = "^[a-zA-Z0-9,\\.\\-/:; ]+$";

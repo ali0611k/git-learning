@@ -10,6 +10,7 @@ public record MainEducationResponseDto(
         Boolean presentTime,
         String institution,
         String faculty,
-        String specialty
+        String specialty,
+        String degreeName
 ) {
 }

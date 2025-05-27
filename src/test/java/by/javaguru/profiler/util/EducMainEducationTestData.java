@@ -4,7 +4,9 @@ import by.javaguru.profiler.usecasses.dto.MainEducationResponseDto;
 
 import java.time.Year;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 import static by.javaguru.profiler.util.PeriodMEData.createPeriodMe;
 
@@ -14,7 +16,9 @@ public class EducMainEducationTestData {
     private static final String DEFAULT_INSTITUTION_NAME = "Institution Name";
     private static final String DEFAULT_FACULTY_NAME = "Faculty Name";
     private static final String DEFAULT_SPECIALTY_NAME = "Specialty Name";
-
+    public static final long DEGREE_ID = 1L;
+    private static final String DEGREE_NAME = "baki";
+    private static final Map<Long, String> DEGREES = Collections.singletonMap(DEGREE_ID, DEGREE_NAME);
 
     public static MainEducationResponseDto createEducMainEducationResponseDto(){
         return MainEducationResponseDto.builder()
@@ -25,6 +29,7 @@ public class EducMainEducationTestData {
                 .withInstitution(DEFAULT_INSTITUTION_NAME)
                 .withFaculty(DEFAULT_FACULTY_NAME)
                 .withSpecialty(DEFAULT_SPECIALTY_NAME)
+                .withDegreeName(DEGREE_NAME)
                 .build();
     }
 
@@ -39,6 +44,7 @@ public class EducMainEducationTestData {
                         .withInstitution(DEFAULT_INSTITUTION_NAME)
                         .withFaculty(DEFAULT_FACULTY_NAME)
                         .withSpecialty(DEFAULT_SPECIALTY_NAME)
+                        .withDegreeName(DEGREE_NAME)
                         .build()
         );
 
@@ -51,6 +57,7 @@ public class EducMainEducationTestData {
                         .withInstitution(DEFAULT_INSTITUTION_NAME)
                         .withFaculty(DEFAULT_FACULTY_NAME)
                         .withSpecialty(DEFAULT_SPECIALTY_NAME)
+                        .withDegreeName(DEGREE_NAME)
                         .build()
         );
 
