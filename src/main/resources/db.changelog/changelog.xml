@@ -36,5 +36,7 @@
     <include file="changelogs/PROF2022-2477.xml" relativeToChangelogFile="true"/>
     <include file="changelogs/PROF2022-2672.xml" relativeToChangelogFile="true"/>
     <include file="changelogs/PROF2022-2911.xml" relativeToChangelogFile="true"/>
+    <include file="changelogs/PROF2025-2915.xml" relativeToChangelogFile="true"/>
+    <include file="changelogs/PROF2025-2916.xml" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>

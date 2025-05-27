@@ -1,7 +1,9 @@
 package by.javaguru.profiler.usecasses.dto;
 
+
 import by.javaguru.profiler.usecasses.annotation.DateBottomLimitValidation;
 import by.javaguru.profiler.usecasses.annotation.DateUpperLimitFromNowValidation;
+import by.javaguru.profiler.usecasses.annotation.DegreeValidation;
 import by.javaguru.profiler.usecasses.util.Periodic;
 import by.javaguru.profiler.usecasses.util.Sequencable;
 import by.javaguru.profiler.usecasses.util.ValidationConstants;
@@ -47,6 +49,12 @@ public record MainEducationRequestDto(
         @Pattern(regexp = ValidationConstants.REGEXP_VALIDATE_SIXTH_PAGE_TEXT_FIELDS, message = "Invalid specialty name")
         @Length(max = 100, message = "Specialty name is too long, the max number of symbols is 100")
         @Schema(defaultValue = "Specialty Name", description = "Specialty Name")
-        String specialty
+        String specialty,
+
+        @NotNull(message = "Degree id must not be null")
+        @DegreeValidation
+        @Schema(defaultValue = "1", description = "Degree id")
+        Long degreeId
+
 ) implements Sequencable, Periodic<Year> {
 }

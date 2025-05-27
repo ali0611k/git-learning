@@ -1,2 +1,2 @@
-INSERT INTO main_educations (id, cv_id, sequence_number, period_from, period_to, present_time, institution, faculty, specialty)
-VALUES (1, 1, 1, '2020-01-01', '2020-02-05', 0, 'My educ', 'Faculty Name', 'Specialty Name');
+INSERT INTO main_educations (id, cv_id, sequence_number, period_from, period_to, present_time, institution, faculty, specialty, degree_id)
+VALUES (1, 1, 1, '2020-01-01', '2020-02-05', 0, 'My educ', 'Faculty Name', 'Specialty Name', 1);

@@ -37,6 +37,8 @@ class MainEducationMapperTest {
         assertThat(mainEducationResult.institution()).isEqualTo(expectedEducMainEducation.institution());
         assertThat(mainEducationResult.faculty()).isEqualTo(expectedEducMainEducation.faculty());
         assertThat(mainEducationResult.specialty()).isEqualTo(expectedEducMainEducation.specialty());
+        assertThat(mainEducationResult.degreeName()).isEqualTo(expectedEducMainEducation.degreeName());
+
     }
 
     @Test
@@ -51,5 +53,6 @@ class MainEducationMapperTest {
         assertEquals(requestDto.institution(), entity.getInstitution());
         assertEquals(requestDto.faculty(), entity.getFaculty());
         assertEquals(requestDto.specialty(), entity.getSpecialty());
+        assertEquals(requestDto.degreeId(), entity.getDegree().getId());
     }
 }

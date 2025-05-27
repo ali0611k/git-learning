@@ -1,11 +1,13 @@
 package by.javaguru.profiler.api.controllers;
 
 import by.javaguru.profiler.usecasses.CurriculumVitaeService;
+import by.javaguru.profiler.usecasses.DegreeService;
 import by.javaguru.profiler.usecasses.EducationService;
 import by.javaguru.profiler.usecasses.dto.EducationRequestDto;
 import by.javaguru.profiler.usecasses.dto.EducationResponseDto;
 import by.javaguru.profiler.util.CurriculumVitaeTestData;
 import by.javaguru.profiler.util.EducationTestData;
+import by.javaguru.profiler.util.MainEducationTestData;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,6 +41,9 @@ public class EducationApiControllerTest {
     @MockBean
     private CurriculumVitaeService curriculumVitaeService;
 
+    @MockBean
+    private DegreeService degreeService;
+
     @Test
     void shouldReturn201AndExpectedResponseJsonWhenCreateEducationAreSuccessful() throws Exception {
 
@@ -46,6 +51,7 @@ public class EducationApiControllerTest {
         EducationResponseDto response = EducationTestData.createEducationResponseDto();
 
         when(educationService.save(educationRequestDto, CurriculumVitaeTestData.CV_UUID)).thenReturn(response);
+        when(degreeService.isDegreeExist(MainEducationTestData.DEGREE_ID)).thenReturn(true);
         setupCommonMockBehavior();
 
         MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post(EducationTestData.CV_EDUCATION_URL_TEMPLATE)

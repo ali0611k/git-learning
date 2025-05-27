@@ -1,13 +1,7 @@
 package by.javaguru.profiler.persistence.model;
 
 import by.javaguru.profiler.persistence.util.YearDateAttributeConverter;
-import jakarta.persistence.Column;
-import jakarta.persistence.Convert;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -53,25 +47,14 @@ public class MainEducation {
     @Column(name = "specialty", nullable = false, length = 100)
     private String specialty;
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        MainEducation other = (MainEducation) o;
-        return Objects.equals(faculty, other.faculty) && Objects.equals(id, other.id)
-                && Objects.equals(institution, other.institution) && Objects.equals(periodFrom, other.periodFrom)
-                && Objects.equals(periodTo, other.periodTo) && Objects.equals(presentTime, other.presentTime)
-                && Objects.equals(sequenceNumber, other.sequenceNumber) && Objects.equals(specialty, other.specialty);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(faculty, id, institution, periodFrom, periodTo, presentTime, sequenceNumber, specialty);
-    }
+    @ManyToOne
+    @JoinColumn(name = "degree_id")
+    private Degree degree;
 
     @Override
     public String toString() {
-        return "MainEducation{id=" + id +
+        return "MainEducation{" +
+                "id=" + id +
                 ", sequenceNumber=" + sequenceNumber +
                 ", periodFrom=" + periodFrom +
                 ", periodTo=" + periodTo +
@@ -79,7 +62,21 @@ public class MainEducation {
                 ", institution='" + institution + '\'' +
                 ", faculty='" + faculty + '\'' +
                 ", specialty='" + specialty + '\'' +
+                ", degree=" + degree.toString() +
                 '}';
     }
 
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        MainEducation that = (MainEducation) o;
+        return Objects.equals(id, that.id) && Objects.equals(sequenceNumber, that.sequenceNumber) && Objects.equals(periodFrom, that.periodFrom) && Objects.equals(periodTo, that.periodTo) && Objects.equals(presentTime, that.presentTime) && Objects.equals(institution, that.institution) && Objects.equals(faculty, that.faculty) && Objects.equals(specialty, that.specialty) && Objects.equals(degree, that.degree);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, sequenceNumber, periodFrom, periodTo, presentTime, institution, faculty, specialty, degree);
+    }
 }
