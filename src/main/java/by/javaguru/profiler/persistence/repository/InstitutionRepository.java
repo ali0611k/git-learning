@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface InstitutionRepository extends JpaRepository<Institution, Long> {
     List<Institution> findAllByOrderByName();
+    boolean existsByNameIgnoreCase(String name);
 }

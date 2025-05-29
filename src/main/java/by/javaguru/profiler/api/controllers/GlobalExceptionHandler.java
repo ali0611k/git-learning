@@ -10,6 +10,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import javax.security.sasl.AuthenticationException;
@@ -17,11 +18,36 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
     private static final String EUROPE_MINSK = "Europe/Minsk";
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorResponse handleMethodArgumentTypeMismatch(MethodArgumentTypeMismatchException exception) {
+
+        Object providedValue = exception.getValue();
+        String valueAsString = Objects.toString(providedValue, "null");
+
+        String providedType = providedValue != null ? providedValue.getClass().getSimpleName() : "unknown";
+
+        String requiredType = exception.getRequiredType() != null ? exception.getRequiredType().getSimpleName() : "unknown";
+
+        String errorMessage = String.format(
+                "Parameter '%s' should be of type '%s', but value '%s' of type '%s' was provided.",
+                exception.getName(),
+                requiredType,
+                valueAsString,
+                providedType);
+
+        return new ErrorResponse(
+                HttpStatus.BAD_REQUEST.value(),
+                errorMessage,
+                ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
+    }
 
     @ExceptionHandler({BadRequestException.class, AuthenticationException.class})
     @ResponseStatus(HttpStatus.BAD_REQUEST)
@@ -44,6 +70,24 @@ public class GlobalExceptionHandler {
         return errors;
     }
 
+    @ExceptionHandler({InstitutionAlreadyExistsException.class})
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handlerInstitutionAlreadyExists(InstitutionAlreadyExistsException exception) {
+        return new ErrorResponse(
+                HttpStatus.CONFLICT.value(),
+                exception.getMessage(),
+                ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
+    }
+
+    @ExceptionHandler({InstitutionNotFoundException.class})
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handlerNotFoundException(InstitutionNotFoundException exception) {
+        return new ErrorResponse(
+                HttpStatus.NOT_FOUND.value(),
+                exception.getMessage(),
+                ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
+    }
+
     @ExceptionHandler({UserProfileNotFoundException.class})
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ErrorResponse handlerNotFoundException(UserProfileNotFoundException exception) {
@@ -58,6 +102,33 @@ public class GlobalExceptionHandler {
     public ErrorResponse handlerCurriculumVitaeNotFoundException(CurriculumVitaeNotFoundException exception) {
         return new ErrorResponse(
                 HttpStatus.NOT_FOUND.value(),
+                exception.getMessage(),
+                ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
+    }
+
+    @ExceptionHandler(ImageNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleImageNotFoundException(ImageNotFoundException exception) {
+        return new ErrorResponse(
+                HttpStatus.NOT_FOUND.value(),
+                exception.getMessage(),
+                ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
+    }
+
+    @ExceptionHandler(AboutNotFoundException.class)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public ErrorResponse handleAboutNotFoundException(AboutNotFoundException exception) {
+        return new ErrorResponse(
+                HttpStatus.NO_CONTENT.value(),
+                exception.getMessage(),
+                ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
+    }
+
+    @ExceptionHandler(AdditionalInformationNotFoundException.class)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public ErrorResponse handleAdditionalInformationNotFoundException(AdditionalInformationNotFoundException exception) {
+        return new ErrorResponse(
+                HttpStatus.NO_CONTENT.value(),
                 exception.getMessage(),
                 ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
     }
@@ -94,33 +165,6 @@ public class GlobalExceptionHandler {
     public ErrorResponse handleImageStorageException(ImageStorageException exception) {
         return new ErrorResponse(
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),
-                exception.getMessage(),
-                ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
-    }
-
-    @ExceptionHandler(ImageNotFoundException.class)
-    @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ErrorResponse handleImageNotFoundException(ImageNotFoundException exception) {
-        return new ErrorResponse(
-                HttpStatus.NOT_FOUND.value(),
-                exception.getMessage(),
-                ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
-    }
-
-    @ExceptionHandler(AboutNotFoundException.class)
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public ErrorResponse handleAboutNotFoundException(AboutNotFoundException exception) {
-        return new ErrorResponse(
-                HttpStatus.NO_CONTENT.value(),
-                exception.getMessage(),
-                ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
-    }
-
-    @ExceptionHandler(AdditionalInformationNotFoundException.class)
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public ErrorResponse handleAdditionalInformationNotFoundException(AdditionalInformationNotFoundException exception) {
-        return new ErrorResponse(
-                HttpStatus.NO_CONTENT.value(),
                 exception.getMessage(),
                 ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
     }
