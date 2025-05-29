@@ -11,6 +11,7 @@ public class MysqlSQLTestContainerExtension implements BeforeAllCallback, AfterA
 
         System.setProperty("spring.datasource.url", "jdbc:tc:mysql:8.0.36:///test");
         System.setProperty("spring.liquibase.change-log", "classpath:/db.changelog/changelog-test.xml");
+        System.setProperty("spring.liquibase.contexts", "test");
         System.setProperty("spring.security.cors.allowedOrigins", "none");
         System.setProperty("spring.security.cors.allowedMethods", "none");
         System.setProperty("spring.security.jwt.secret", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9");

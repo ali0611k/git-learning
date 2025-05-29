@@ -8,7 +8,7 @@ import java.util.List;
 public interface InstitutionService {
     List<InstitutionResponseDto> getInstitutions();
 
-    boolean isInstitutionExist(Long id);
-
     InstitutionResponseDto save(InstitutionRequestDto dto);
+
+    void deleteById(Long id);
 }
