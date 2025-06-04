@@ -4,14 +4,14 @@ services:
     image: app-profiler-1.0.0
     container_name: app-profiler
     environment:
-      DATABASE_URL: jdbc:mysql://db:3306/profiler-db
-      DATABASE_PASSWORD: 1234
-      DATABASE_USERNAME: root
-      IMAGES_STORAGE_FOLDER: /var/our_image_storage
+      DATABASE_URL: ${DATABASE_URL}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      DATABASE_USERNAME: ${DATABASE_USERNAME}
+      IMAGES_STORAGE_FOLDER: ${IMAGES_STORAGE_FOLDER}
     ports:
       - "8080:8080"
     volumes:
-      - "/var/our_image_storage:/var/our_image_storage"
+      - ${IMAGES_STORAGE_FOLDER}:${IMAGES_STORAGE_FOLDER}
     depends_on:
       - db
 
@@ -19,8 +19,8 @@ services:
     image: mysql:8
     restart: always
     environment:
-      MYSQL_DATABASE: profiler-db
-      MYSQL_ROOT_PASSWORD: '1234'
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     ports:
       - "3307:3306"
     expose:
