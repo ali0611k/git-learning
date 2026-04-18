@@ -27,6 +27,16 @@ services:
       - "3306"
     volumes:
       - mysql-db:/var/lib/mysql
-
+  redis:
+    image: redis:7.2-rc-alpine
+    restart: always
+    container_name: redis
+    ports:
+      - '6379:6379'
+    command: redis-server --save 20 1 --loglevel warning --requirepass 1234
+    volumes:
+      - cache:/data
 volumes:
+  cache:
+    driver: local
   mysql-db:

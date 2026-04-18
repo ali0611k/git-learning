@@ -7,6 +7,7 @@ import by.javaguru.profiler.usecasses.dto.CountryDto;
 import by.javaguru.profiler.usecasses.mapper.CountryMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
@@ -22,6 +23,7 @@ public class CountryServiceImpl implements CountryService {
     private final CountryMapper countryMapper;
 
     @Override
+    @Cacheable(value = "getCountries", key = "'all'")
     public List<CountryDto> getCountries() {
         List<Country> countries = countryRepository.findAll(Sort.by(Sort.Order.asc(COUNTRY_NAME)));
         log.debug("Getting {} countries from Database", countries.size());

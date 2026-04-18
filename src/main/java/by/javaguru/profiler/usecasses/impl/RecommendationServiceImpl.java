@@ -9,6 +9,7 @@ import by.javaguru.profiler.usecasses.dto.RecommendationResponseDto;
 import by.javaguru.profiler.usecasses.mapper.RecommendationMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,6 +26,7 @@ public class RecommendationServiceImpl implements RecommendationService {
 
     @Override
     @Transactional(readOnly = true)
+    @Cacheable(value = "RecommendationService::getByCvUuid",key = "#id")
     public List<RecommendationResponseDto> getByCvUuid(String uuid) {
         List<Recommendation> recommendations = curriculumVitaeRepository.findAllRecommendationsByCvUuid(uuid);
         log.debug("Found {} recommendations for CV with UUID: {}", recommendations.size(), uuid);
